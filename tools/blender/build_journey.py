@@ -1006,7 +1006,7 @@ def build(selected, staging):
         bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "discovery_environments.blend"))
     else:
         print("NOTE: partial build; assets/blender/discovery_environments.blend is refreshed only by a full build")
-    manifest_path.write_text(json.dumps({"generator": "Blender / build_journey.py", "source": "assets/blender/discovery_environments.blend", "compression": "KHR_draco_mesh_compression", "assets": report}, indent=2), encoding="utf8", newline="\n")
+    manifest_path.write_text(json.dumps({"generator": f"Blender {bpy.app.version_string} / build_journey.py", "source": "assets/blender/discovery_environments.blend", "compression": "KHR_draco_mesh_compression", "assets": report}, indent=2), encoding="utf8", newline="\n")
     print("TOTAL_BYTES", sum(asset["bytes"] for asset in report))
 
 

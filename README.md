@@ -61,7 +61,7 @@ Choose Story or Challenge in a campaign briefing. Both retain optional medals; S
 
 Run `npm ci`, `npm test`, `npm run build`. Browser checks require installed Edge or Chrome: `npm run test:smoke` checks gameplay, fallback loading and restart resource stability; `npm run test:story` checks all fifteen environments, mobile layouts, new activities, story UI and save migration.
 
-Set `BLENDER_BIN` to a Blender executable and run `npm run assets:journey` to regenerate the fifteen environment GLBs and two geology props. Their editable collections are in `assets/blender/discovery_environments.blend`; unhide the desired `ENV_*` collection. The shared kit lives in `tools/blender/kit.py` and `props.py`. Rebuild selected scenes with `blender --background --python tools/blender/build_journey.py -- city reef`. Static geometry is batched by material and Draco-compressed, collision footprints are exported inside each GLB, and the journey asset set is kept below 6 MB. `npm run assets:blender` rebuilds both original actors and journey assets.
+Run `npm run assets:journey` (Blender 5.2.5 LTS, see Development below) to regenerate the fifteen environment GLBs and two geology props. Their editable collections are in `assets/blender/discovery_environments.blend`; unhide the desired `ENV_*` collection. The shared kit lives in `tools/blender/kit.py` and `props.py`. Rebuild selected scenes with `blender --background --python tools/blender/build_journey.py -- city reef`. Static geometry is batched by material and Draco-compressed, collision footprints are exported inside each GLB, and the journey asset set is kept below 6 MB. `npm run assets:blender` rebuilds both original actors and journey assets.
 
 Choose **Reef Expeditions · New stages** to discover permanent equipment. Walk over CDs and parts to install them immediately, then use **Robot Workshop** between runs to change paint and choose your loadout. Only one software program is active at a time; physical parts occupy body, back and head slots. The clam repairs one missing shield with `E` / Use every 16 seconds. Stay within 6 m of NORI and clear robots within 3.5 m to keep the snail moving.
 
@@ -81,10 +81,10 @@ npm install
 npm run dev
 ```
 
-The exported models are already included; Blender is only needed to regenerate assets. Use Blender 4.5 LTS on your PATH or set `BLENDER_BIN`:
+The exported models are already included; Blender is only needed to regenerate assets. The scripts use Blender 5.2.5 LTS from the shared install `C:\tools\blender\blender-5.2.5-windows-x64` and check the version; `BLENDER_BIN` overrides the path:
 
 ```powershell
-$env:BLENDER_BIN = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+$env:BLENDER_BIN = "C:\tools\blender\blender-5.2.5-windows-x64\blender.exe"   # optional; this is the default
 npm run assets:blender
 ```
 
